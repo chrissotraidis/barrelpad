@@ -6,10 +6,9 @@ Nintendo, Rare, Microsoft, or other third-party game material.
 
 ## Repository code
 
-BarrelPad-specific shell code, scripts, patches, and documentation remain
-subject to the copyright and license terms stated by their respective authors.
-No repository-level license should be read as relicensing separately owned
-upstream code or game content.
+BarrelPad's own shell code, scripts, patches and documentation are released
+under the [MIT License](LICENSE). The license does not relicense separately
+owned upstream code or game content.
 
 ## Upstream projects
 
