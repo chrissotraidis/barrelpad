@@ -1,32 +1,34 @@
 # BarrelPad
 
 <p align="center">
-  <strong>Diddy Kong Racing, rebuilt for Mac, iPhone, and iPad.</strong><br>
-  Native WebGPU/Metal rendering, customizable touch controls, Files-based game
-  data, and a bring-your-own-ROM workflow.
+  <img src="ios/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png" width="128" height="128" alt="BarrelPad app icon">
 </p>
 
 <p align="center">
-  <img alt="iOS and iPadOS 15 or later" src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-15%2B-0A84FF?logo=apple">
+  <img alt="iOS and iPadOS 15+" src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-15%2B-0A84FF?logo=apple">
+  <img alt="Apple Silicon macOS source build" src="https://img.shields.io/badge/macOS-Apple%20Silicon%20source%20build-8E8E93?logo=apple">
   <img alt="WebGPU and Metal" src="https://img.shields.io/badge/renderer-WebGPU%20%2F%20Metal-5E5CE6">
-  <img alt="Physical iPhone tested" src="https://img.shields.io/badge/physical%20iPhone-tested-30D158">
-  <img alt="Physical iPad tested" src="https://img.shields.io/badge/physical%20iPad-tested-30D158">
-  <img alt="ROM not included" src="https://img.shields.io/badge/game%20data-not%20included-FF453A">
+  <img alt="Golden Balloon source port" src="https://img.shields.io/badge/game%20code-Golden%20Balloon%20source%20port-FF9F0A">
+  <img alt="Physical iPhone and iPad tested" src="https://img.shields.io/badge/physical%20iPhone%20%2F%20iPad-tested-30D158">
+  <img alt="Game data not included" src="https://img.shields.io/badge/game%20data-not%20included-FF453A">
   <a href="https://github.com/chrissotraidis/padmint"><img alt="Build BarrelPad with PadMint" src="https://img.shields.io/badge/PadMint-build%20your%20own-3EB489"></a>
   <a href="https://discord.gg/xwHfUD2bxW"><img alt="Join the BarrelPad Discord" src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&amp;logoColor=white"></a>
 </p>
 
-BarrelPad packages the open-source
-[Golden Balloon](https://github.com/akratch/goldenballoon) port of
-[Diddy Kong Racing](https://github.com/davidsm64/diddy-kong-racing) as a native
-Apple app. It adds iPhone and iPad lifecycle support, a racing-focused touch
-controller, editable phone and tablet layouts, and local ROM discovery.
+**Diddy Kong Racing on iPhone, iPad and Mac, through the Golden Balloon source port with WebGPU rendering on Metal.**
+BarrelPad brings a racing-focused touch controller, editable phone and tablet
+layouts, controller support and Files-based ROM discovery to Diddy Kong Racing.
+Supply your own supported copy of the game.
 
-This repository contains the Apple integration, maintained host patches,
-build scripts, and documentation. It does **not** contain a Diddy Kong Racing
-ROM, extracted Nintendo/Rare assets, or a playable game archive. See the
-[ROM policy](docs/ROM_POLICY.md) and
-[rights and licensing boundary](RIGHTS_AND_LICENSES.md).
+BarrelPad packages the open-source [Golden Balloon](https://github.com/akratch/goldenballoon)
+port of the [Diddy Kong Racing decompilation](https://github.com/davidsm64/diddy-kong-racing)
+as a native Apple app, and adds iPhone and iPad lifecycle support. Its Apple
+shell and grip layout follow patterns proven in
+[SpaghettiPad](https://github.com/chrissotraidis/spaghettipad), with mappings
+and controls specific to Diddy Kong Racing. This repository holds the Apple
+integration, maintained host patches, build scripts and documentation. It
+contains no Diddy Kong Racing ROM, extracted Nintendo or Rare assets, or
+playable game archive. See the [ROM policy](docs/ROM_POLICY.md).
 
 > [!NOTE]
 > **AI disclosure:** BarrelPad uses substantial AI assistance for code, tests,
@@ -35,86 +37,44 @@ ROM, extracted Nintendo/Rare assets, or a playable game archive. See the
 > Build, test and device records describe what was checked. This disclosure
 > concerns BarrelPad's workflow, not the authorship of its upstream projects.
 
-## Install status
+<a id="get-started"></a>
+## Get BarrelPad
 
-| Option | Status | What to do |
-|---|---|---|
-| Make your own with PadMint | **Available** | See [Get started](#get-started). Releases hold the recipe only. |
-| Local macOS build | **Available now** | Build with `scripts/build-macos.sh`, then launch with your supported ROM. |
-| iPhone / iPad Simulator | **Available now** | Build with `scripts/build-ios.sh --simulator`, then run `scripts/run-ios-sim.sh phone` or `pad`. |
-| Physical iPhone / iPad | **Tested locally** | Build an unsigned device app with `scripts/build-ios.sh --device`, then sign it with your Apple development identity and provisioning profile. |
-| App Store / TestFlight | **Not announced** | No App Store listing or public TestFlight exists. |
+Releases publish no app. BarrelPad is compiled from the Diddy Kong Racing
+decompilation, so each release holds only a PadMint recipe and checksums, and
+[PadMint](https://github.com/chrissotraidis/padmint) makes your own copy.
 
-The current development build has been signed, installed, launched, and played
-on an iPhone 14 and a 12.9-inch iPad Pro. Native landscape rendering, local ROM
-boot, touch gameplay, editable controls, settings scrolling, save files, and
-in-place updates have been exercised on both device classes.
-
-## Get started
-
-**The easy way:** releases publish no app, because BarrelPad is compiled from
-the Diddy Kong Racing decompilation; you make your own. On an Apple Silicon Mac
-with Xcode and `brew install cmake ninja pkgconf`, download
-[PadMint](https://github.com/chrissotraidis/padmint/releases/latest), unzip it,
-double-click `PadMint.command` and choose BarrelPad. PadMint builds BarrelPad
-from this repository's [latest release](https://github.com/chrissotraidis/barrelpad/releases/latest)
-and saves an unsigned IPA in your Downloads folder. Install it with AltStore
-Classic, SideStore or Sideloadly, then choose your ROM in the app (see
-[First launch](#first-launch)).
-
-**No Mac?** You can build the iPhone and iPad app on GitHub's free Mac from Windows,
-Linux or any computer with a web browser: follow
-[PadMint's steps](https://github.com/chrissotraidis/padmint#no-mac-build-on-githubs-mac).
-
-**By hand:**
-
-You need:
-
-- a Mac with Xcode and its command-line tools;
-- [Homebrew](https://brew.sh);
-- `cmake`, `ninja`, `pkgconf`, and `make`;
-- an Apple development identity for physical-device installs; and
-- your own legally acquired, supported Diddy Kong Racing ROM.
-
-Install the host dependencies:
+You need an Apple Silicon Mac with Xcode, [Homebrew](https://brew.sh), your own
+supported Diddy Kong Racing ROM, and AltStore Classic, SideStore or Sideloadly.
+Once, in Terminal:
 
 ```sh
-brew install cmake ninja pkgconf make
+brew install cmake ninja pkgconf
 ```
 
-Clone and build:
+1. Download [PadMint](https://github.com/chrissotraidis/padmint/releases/latest),
+   unzip it and double-click `PadMint.command`.
+2. Choose BarrelPad. PadMint builds it from this repository's
+   [latest release](https://github.com/chrissotraidis/barrelpad/releases/latest)
+   and saves an unsigned IPA in your Downloads folder.
+3. Install the IPA with your sideloading tool, then add your ROM as described
+   under [First launch](#first-launch).
 
-```sh
-git clone https://github.com/chrissotraidis/barrelpad.git
-cd barrelpad
-scripts/clone-refs.sh
+Keep your build to yourself.
 
-# macOS
-scripts/build-macos.sh
+**No Mac?** You can build the iPhone and iPad app on GitHub's free Mac from
+Windows, Linux or any computer with a web browser. Follow
+[PadMint's GitHub Cloud Build steps](https://github.com/chrissotraidis/padmint#github-cloud-build-no-mac-needed).
 
-# iPhone / iPad Simulator
-scripts/build-ios.sh --simulator
+**Updating:** run PadMint again for the newer release and install the new copy
+over the old one with the same tool and Apple ID, and your saves stay.
 
-# Unsigned physical-device app
-scripts/build-ios.sh --device
+**Mac:** PadMint makes the iPhone and iPad app. The desktop app builds from
+source with `scripts/build-macos.sh` ([build guide](docs/BUILDING.md)).
 
-# Audited, ROM-free, re-signable IPA
-scripts/package-ios.sh build-ios-device/BarrelPad.app \
-  dist/BarrelPad-0.2.1-unsigned.ipa
-```
-
-The iOS products are written to `build-ios-sim/BarrelPad.app` and
-`build-ios-device/BarrelPad.app`. Physical-device installation requires a
-matching bundle identifier, provisioning profile, and local signature.
-
-See the [complete build guide](docs/BUILDING.md) for source pins, signing
-boundaries, and diagnostic builds.
-
-## First launch
+### First launch
 
 BarrelPad never downloads or bundles game data.
-
-### iPhone and iPad
 
 1. Launch BarrelPad once so iOS creates its Files-visible folder.
 2. Open **Files → On My iPhone/iPad → BarrelPad**.
@@ -122,114 +82,52 @@ BarrelPad never downloads or bundles game data.
 4. Return to BarrelPad. The app discovers the ROM and starts the native host.
 
 The ROM, preferences, and saves remain inside the app container. They are
-ignored by Git and rejected by the repository safety check.
+ignored by Git and rejected by the repository safety check. On a Mac, run
+`scripts/run-macos.sh --rom "/absolute/path/to/your.v64"`.
 
-### macOS
+## Current status
 
-```sh
-scripts/run-macos.sh --rom "/absolute/path/to/your.v64"
-```
+BarrelPad 0.2.3 (build 11) is the current release. On a TV or monitor
+connected to an iPad, the game now comes up the right way up and fills the
+screen, and music no longer drops out there. In November 2026 it was installed
+over the previous build on an iPad Pro, with saves kept, and played on a
+1280×720 TV with a controller.
 
-## Touch controls
-
-BarrelPad uses separate landscape defaults for each device class:
-
-- **iPhone:** the accepted compact grip layout keeps steering at bottom-left,
-  L/Z near the left thumb, and the face, shoulder, Start, and camera controls
-  within right-thumb reach.
-- **iPad:** the larger tablet rail layout remains the default, with L/Z/R above
-  the analog stick and the action/C-button groups on the right.
-- **Menu:** `•••` always remains available. Its first screen exposes
-  **Touch Controls** directly, with **All Settings** beside it on both iPhone
-  and iPad.
-- **Visibility:** **Show gameplay touch controls** explicitly turns the racing
-  overlay on or off and remembers the choice.
-- **Controller takeover:** a physical Player 1 controller automatically hides
-  gameplay touch controls without changing the saved preference. Disconnecting
-  it restores touch controls when they were enabled. SDL2 ownership is
-  reconciled after hot-plug, foreground resume, and a bounded active check, so
-  a stale handle cannot keep Player 1 or held input after sleep/disconnect.
-- **Quick sizing:** the Touch Controls page provides 1x–4x presets.
-- **Individual editing:** choose **Move & Resize Controls**, select any control,
-  drag it, and use the size slider to resize that control alone. **Done** saves
-  the device-class layout and restores gameplay input.
-- **Complete settings:** both device classes provide separate **Touch Controls**
-  and **All Settings** views; the complete list remains vertically scrollable.
-
-| Touch control | Diddy Kong Racing action |
-|---|---|
-| Analog stick | Steer / menu navigation |
-| A | Accelerate / confirm; race-only hold assist |
-| B | Brake / reverse / cancel |
-| Z (left or right) | Item / special |
-| R | Hop / power-slide |
-| L | Secondary / camera context |
-| Start | Pause / start |
-| C buttons | Camera |
-| `•••` | Open or close host menu |
-
-Hold A for 0.65 seconds during a race, then lift your finger to keep
-accelerating. Tap A again to release it. Z and R remain momentary.
-
-See [Touch controls](docs/TOUCH_CONTROLS.md) for the mapping and input path.
-
-## What works
+Development builds have been signed, installed, launched and played on an
+iPhone 14 and a 12.9-inch iPad Pro. Native landscape rendering, local ROM boot,
+touch gameplay, editable controls, settings scrolling, save files and in-place
+updates have been exercised on both.
 
 | Area | Current result |
 |---|---|
 | Native app | Builds for Apple silicon macOS, iOS Simulator, and arm64 iPhone/iPad devices |
-| Rendering | WebGPU through Metal; native widescreen landscape on iPhone and iPad; PAL viewport and minimap alignment normalized for modern displays |
+| Rendering | WebGPU through Metal, native widescreen landscape on iPhone and iPad, and PAL viewport and minimap alignment normalized for modern displays |
 | Game setup | Files-visible, user-supplied ROM discovery and native game boot |
 | Touch | Full racing controls, persisted visibility, presets, per-control movement and sizing |
-| Controllers | SDL2 stable slots; stale-handle release; Player 1 reclaim after sleep/disconnect; foreground reconciliation |
-| Settings | Direct touch/all-settings access and vertical scrolling on iPhone and iPad |
+| Controllers | SDL2 stable slots, stale-handle release, Player 1 reclaim after sleep or disconnect, and foreground reconciliation |
 | Saves | EEPROM saves and in-place app updates preserving app-container data |
-| Packaging | Audited ROM-free Preview 5 release with privacy manifest, rights, and third-party notices |
 
-Detailed target evidence lives in [docs/STATUS.md](docs/STATUS.md) and
-[docs/EVIDENCE.md](docs/EVIDENCE.md).
+Still open:
 
-## Supported game
+- After some collisions with a closed Adventure door on iPad, the kart can stay
+  turned sideways. Driving into water recovers it ([KART-01](docs/ISSUES.md#kart-01--sideways-orientation-after-a-closed-door-impact)).
+- Physical Bluetooth, wired, natural-sleep, mapping and two-controller
+  behavior.
+- The European 1.1 ROM is supported by the host but hasn't been tested on a
+  device in this repository.
 
-| Game | Engine | Status |
-|---|---|---|
-| **Diddy Kong Racing US 1.1** | [Golden Balloon](https://github.com/akratch/goldenballoon) | Supported and physically tested |
-| **Diddy Kong Racing European 1.1** | Golden Balloon | Supported by the host; not physically validated in this repository |
-| Other games or ROM revisions | Other ports/emulators | Not supported by BarrelPad |
-
-BarrelPad is a native integration for one source port, not a general Nintendo
-64 emulator. An unsupported game or revision cannot be substituted.
-
-## Reproducible and ROM-free
-
-```mermaid
-flowchart LR
-    A["BarrelPad scripts"] --> B["Pinned Golden Balloon source"]
-    B --> C["Maintained Apple patches"]
-    C --> D["ROM-free app product"]
-    E["Your supported ROM"] --> F["Files-visible app folder"]
-    D --> G["Local launch"]
-    F --> G
-    G --> H["Gameplay and saves stay local"]
-```
-
-The compile does not read your ROM. Game data is introduced only after the app
-is installed or when the desktop launcher receives a local path.
-
-Before sharing source or a build, run:
-
-```sh
-scripts/check-repo-safety.sh
-scripts/test-unit.sh
-```
+There is no App Store or TestFlight build. See [target status](docs/STATUS.md),
+the [evidence ledger](docs/EVIDENCE.md) and [known issues](docs/ISSUES.md).
 
 ## Frequently asked questions
 
 <details>
 <summary><strong>Where is the IPA?</strong></summary>
 
-There is no public IPA: BarrelPad is compiled from the decompilation, so PadMint
-builds your own on an Apple Silicon Mac or on GitHub's free Mac. See [Get started](#get-started).
+There is no public IPA. BarrelPad is compiled from the decompilation, so
+PadMint builds your own on an Apple Silicon Mac or on GitHub's free Mac. See
+[Get BarrelPad](#get-started).
+
 </details>
 
 <details>
@@ -237,6 +135,42 @@ builds your own on an Apple Silicon Mac or on GitHub's free Mac. See [Get starte
 
 No. You must provide your own legally acquired supported ROM. Do not open
 issues requesting game data, extracted assets, or download links.
+
+</details>
+
+<details>
+<summary><strong>Which ROM do I need?</strong></summary>
+
+Diddy Kong Racing US 1.1 is supported and tested on devices. European 1.1 is
+supported by the host and hasn't been validated on a device here. Golden
+Balloon accepts `.z64`, `.v64` and `.n64` and checks the revision. BarrelPad
+is a native integration of one source port, so other games and revisions can't
+be substituted.
+
+</details>
+
+<details>
+<summary><strong>How do the touch controls work?</strong></summary>
+
+The iPhone layout keeps steering at bottom-left, L and Z near the left thumb,
+and the face, shoulder, Start and camera controls within reach of the right
+thumb. The iPad uses a larger rail layout. Hold A for 0.65 seconds during a
+race, then lift your finger to keep accelerating, and tap A again to release
+it. Z and R stay momentary. The `•••` menu opens **Touch Controls**, with 1x to
+4x size presets, **Show gameplay touch controls** and **Move & Resize
+Controls** for each control. See [touch controls](docs/TOUCH_CONTROLS.md).
+
+</details>
+
+<details>
+<summary><strong>Do physical controllers work?</strong></summary>
+
+Yes, through Golden Balloon's SDL2 layer. A usable controller on Player 1 hides
+the touch controls while **Auto-hide Touch Controls with Controller** is on, and
+**Show Touch Controls** brings them back. Automated stale-handle and slot tests
+pass. Physical Bluetooth, wired, natural-sleep, mapping and two-controller
+behavior aren't accepted yet.
+
 </details>
 
 <details>
@@ -244,6 +178,7 @@ issues requesting game data, extracted assets, or download links.
 
 No. It is a native arm64 build of Golden Balloon. A physical-device install
 still needs normal Apple code signing.
+
 </details>
 
 <details>
@@ -252,50 +187,64 @@ still needs normal Apple code signing.
 No. SpaghettiPad integrates SpaghettiKart / Mario Kart 64. BarrelPad integrates
 Golden Balloon / Diddy Kong Racing. The Apple-shell and grip-layout patterns
 are related, but the host, mappings, controls, and game behavior are DKR-specific.
+
 </details>
 
-## Project map
+## Report a problem
 
-| Path | Purpose |
-|---|---|
-| [`scripts/build-macos.sh`](scripts/build-macos.sh) | Build the desktop host and unit tests |
-| [`scripts/build-ios.sh`](scripts/build-ios.sh) | Build Simulator or unsigned arm64 device app |
-| [`scripts/run-ios-sim.sh`](scripts/run-ios-sim.sh) | Install, seed local ROM data, and launch one Simulator |
-| [`scripts/apply-ios-patches.sh`](scripts/apply-ios-patches.sh) | Replay maintained host patches and sync Apple sources |
-| [`scripts/check-repo-safety.sh`](scripts/check-repo-safety.sh) | Reject tracked ROMs and extracted assets |
-| [`ios/`](ios/) | UIKit shell, ROM boot, icons, and touch controller |
-| [`src/`](src/) | Pure layout and input helpers |
-| [`patches/`](patches/) | Reviewable Golden Balloon host changes |
-| [`docs/`](docs/) | Build, architecture, status, evidence, and policy details |
+[Open an issue](https://github.com/chrissotraidis/barrelpad/issues/new) with
+your device and OS version, the BarrelPad version and build, touch or the
+controller you used, and the steps that led to the problem. If the app closed,
+attach the reviewed Apple crash report from **Settings → Privacy & Security →
+Analytics & Improvements → Analytics Data**.
+
+Never attach or request game data. That includes ROMs, extracted assets, saves,
+certificates and provisioning profiles.
+
+## Build and contribute
+
+Development uses a Mac with Xcode, `cmake`, `ninja`, `pkgconf` and `make`.
+The compile doesn't read your ROM. In a clean checkout:
+
+```sh
+scripts/clone-refs.sh
+scripts/build-ios.sh --simulator
+scripts/check-repo-safety.sh
+scripts/test-unit.sh
+```
+
+[Build instructions](docs/BUILDING.md) · [Architecture](docs/ARCHITECTURE.md) ·
+[Dependencies](docs/DEPENDENCIES.md) · [Handoff](docs/HANDOFF.md)
 
 ## Community and support
 
 [Join the Discord](https://discord.gg/xwHfUD2bxW) for help and news. It is one
 community for BarrelPad and its sibling projects, such as KartPad, BlueWake and
-MeleePad: ask about setup, building with PadMint, and installing, share how it
+MeleePad. Ask about setup, building with PadMint and installing, share how it
 runs on your device, and hear about new releases first.
 
 Found a bug? [Open an issue](https://github.com/chrissotraidis/barrelpad/issues)
-with your device, its OS version, and the steps that led to it.
+with your device, its OS version and the steps that led to it.
 
-## Credits and legal
+## License
 
-BarrelPad exists because of
-[Golden Balloon](https://github.com/akratch/goldenballoon), the
-[Diddy Kong Racing decompilation](https://github.com/davidsm64/diddy-kong-racing),
-and Apple-port interaction patterns proven in
-[SpaghettiPad](https://github.com/chrissotraidis/spaghettipad).
+BarrelPad-specific shell code, scripts, patches, and documentation remain
+subject to the copyright and license terms stated by their respective authors.
+No repository-level license should be read as relicensing separately owned
+upstream code or game content. Golden Balloon and the Diddy Kong Racing
+decompilation keep their own licenses at the pinned revisions. See the
+[rights and licensing boundary](RIGHTS_AND_LICENSES.md) and
+[dependencies](docs/DEPENDENCIES.md).
 
-BarrelPad is an unofficial community project and is not affiliated with or
-endorsed by Nintendo, Rare, Microsoft, or their subsidiaries. Diddy Kong Racing
-and related names, characters, artwork, and trademarks belong to their
-respective owners. No game data is included.
+BarrelPad exists because of Golden Balloon, the Diddy Kong Racing
+decompilation, and Apple-port interaction patterns proven in SpaghettiPad.
 
 ## Legal
 
 BarrelPad is an unofficial, fan-made project. It is not affiliated with,
-endorsed by, or sponsored by Nintendo. Diddy Kong Racing and related names and
-marks are trademarks of Nintendo (and their respective owners). This repository
-contains no game data, ROMs, or extracted assets. To use it, you need your own
-legally obtained copy of the game, and you build it yourself on your own
-machine. Please don't share game files or builds made from them.
+endorsed by, or sponsored by Nintendo, Rare, Microsoft, or their subsidiaries.
+Diddy Kong Racing and related names, characters, artwork and marks are
+trademarks of Nintendo (and their respective owners). This repository contains
+no game data, ROMs, or extracted assets. To use it, you need your own legally
+obtained copy of the game, and you build it yourself on your own machine.
+Please don't share game files or builds made from them.

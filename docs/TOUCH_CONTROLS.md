@@ -39,6 +39,12 @@ the iPhone layout does not change the iPad default.
 
 ## Editing a layout
 
+Open `•••` and its first screen exposes **Touch Controls** directly, with
+**All Settings** beside it on both iPhone and iPad. The Touch Controls page
+provides 1x–4x quick sizing presets. Both device classes provide separate
+**Touch Controls** and **All Settings** views, and the complete list remains
+vertically scrollable.
+
 Open `•••` and choose **Touch Controls → Move & Resize Controls**. Select a
 control, drag it to a new position, and use the slider to resize only that
 control from 0.70x to 1.50x. **Done** persists the active phone/tablet profile,

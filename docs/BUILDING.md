@@ -12,6 +12,41 @@
 brew install cmake ninja pkgconf make
 ```
 
+## Install options
+
+| Option | Status | What to do |
+|---|---|---|
+| Make your own with PadMint | **Available** | See [Get started](../README.md#get-started). Releases hold the recipe only. |
+| Local macOS build | **Available now** | Build with `scripts/build-macos.sh`, then launch with your supported ROM. |
+| iPhone / iPad Simulator | **Available now** | Build with `scripts/build-ios.sh --simulator`, then run `scripts/run-ios-sim.sh phone` or `pad`. |
+| Physical iPhone / iPad | **Tested locally** | Build an unsigned device app with `scripts/build-ios.sh --device`, then sign it with your Apple development identity and provisioning profile. |
+| App Store / TestFlight | **Not announced** | No App Store listing or public TestFlight exists. |
+
+## Quick start
+
+```sh
+git clone https://github.com/chrissotraidis/barrelpad.git
+cd barrelpad
+scripts/clone-refs.sh
+
+# macOS
+scripts/build-macos.sh
+
+# iPhone / iPad Simulator
+scripts/build-ios.sh --simulator
+
+# Unsigned physical-device app
+scripts/build-ios.sh --device
+
+# Audited, ROM-free, re-signable IPA
+scripts/package-ios.sh build-ios-device/BarrelPad.app \
+  dist/BarrelPad-0.2.1-unsigned.ipa
+```
+
+The iOS products are written to `build-ios-sim/BarrelPad.app` and
+`build-ios-device/BarrelPad.app`. Physical-device installation requires a
+matching bundle identifier, provisioning profile, and local signature.
+
 ## One-command paths
 
 ### macOS (desktop host)
@@ -101,3 +136,43 @@ sets `SIMCTL_CHILD_MDKR_ROM` + `SIMCTL_CHILD_MDKR_APP_AUTOPLAY=1` so the
 interactive AppHost boots Diddy Kong Racing with touch controls active.
 Bare `--rom` on desktop is the headless engine path; on iOS, BarrelPad
 prefers autoplay so the overlay stays live.
+
+## Reproducible and ROM-free
+
+```mermaid
+flowchart LR
+    A["BarrelPad scripts"] --> B["Pinned Golden Balloon source"]
+    B --> C["Maintained Apple patches"]
+    C --> D["ROM-free app product"]
+    E["Your supported ROM"] --> F["Files-visible app folder"]
+    D --> G["Local launch"]
+    F --> G
+    G --> H["Gameplay and saves stay local"]
+```
+
+The compile does not read your ROM. Game data is introduced only after the app
+is installed or when the desktop launcher receives a local path.
+
+Before sharing source or a build, run:
+
+```sh
+scripts/check-repo-safety.sh
+scripts/test-unit.sh
+```
+
+The audited ROM-free Preview 5 release carried a privacy manifest, rights, and
+third-party notices.
+
+## Project map
+
+| Path | Purpose |
+|---|---|
+| [`scripts/build-macos.sh`](../scripts/build-macos.sh) | Build the desktop host and unit tests |
+| [`scripts/build-ios.sh`](../scripts/build-ios.sh) | Build Simulator or unsigned arm64 device app |
+| [`scripts/run-ios-sim.sh`](../scripts/run-ios-sim.sh) | Install, seed local ROM data, and launch one Simulator |
+| [`scripts/apply-ios-patches.sh`](../scripts/apply-ios-patches.sh) | Replay maintained host patches and sync Apple sources |
+| [`scripts/check-repo-safety.sh`](../scripts/check-repo-safety.sh) | Reject tracked ROMs and extracted assets |
+| [`ios/`](../ios/) | UIKit shell, ROM boot, icons, and touch controller |
+| [`src/`](../src/) | Pure layout and input helpers |
+| [`patches/`](../patches/) | Reviewable Golden Balloon host changes |
+| [`docs/`](.) | Build, architecture, status, evidence, and policy details |
